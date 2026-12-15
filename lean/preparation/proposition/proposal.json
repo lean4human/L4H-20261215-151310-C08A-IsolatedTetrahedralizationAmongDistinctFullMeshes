@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "no four points\nare coplanar",
+      "id": "general",
+      "lean_fragment": "P.Finite ∧ 4 ≤ P.ncard ∧ toppGeneralPosition P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the flip graph",
+      "id": "graph",
+      "lean_fragment": "∃ T U, toppFullMesh P T ∧ toppFullMesh P U ∧ T ≠ U ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "isolated node",
+      "id": "isolated",
+      "lean_fragment": "∀ V, toppFullMesh P V → V ≠ T →\n        ¬ (toppTwoToThree P T V ∨ toppTwoToThree P V T)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b08a19a715bef399dfc2f3aeee88f6132b205d13",
+  "reading": {
+    "en": {
+      "contribution": "This isolates the question of a single immobile mesh even if there are many other meshes.",
+      "credit": "The Open Problems Project asks about isolated nodes. Herbert Edelsbrunner discusses the obstruction in his book on mesh generation.",
+      "motivation": "A single isolated mesh would give a concrete obstruction to reaching other meshes by local changes.",
+      "statement": "Can a finite set of at least four points in real three dimensional space with no four coplanar have two distinct full tetrahedralizations, one of which has no neighbor under either direction of a two to three flip?",
+      "title": "An isolated tetrahedralization among several full meshes"
+    },
+    "zh": {
+      "contribution": "命题单独考察存在其他剖分时，某个剖分能否完全无法翻转。",
+      "credit": "开放问题项目提出了孤立节点问题。Herbert Edelsbrunner 在网格生成专著中讨论了这个障碍。",
+      "motivation": "若能找到这样的剖分，就能直接说明局部操作无法遍历全部剖分。",
+      "statement": "三维实空间中是否存在一个至少含四个点、任意四点不共面的有限点集，它有两种不同的完整四面体剖分，且其中一种不能通过一次二换三或三换二翻转到达任何其他剖分？",
+      "title": "多种四面体剖分中是否存在孤立剖分"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-151310-C08A-IsolatedTetrahedralizationAmongDistinctFullMeshes",
+  "review_scope": {
+    "boundary_cases": "For exactly four points the only tetrahedron is the entire set. Its node has degree zero, yet its graph is connected. That literal reading is settled immediately. A disconnected graph with two components of size two need not have an isolated node.",
+    "correspondence": {
+      "conclusion": "There exists a nontrivial flip graph with a singleton component.",
+      "correspondence": "A distinct full mesh U witnesses another node. Universal quantification over all other meshes V excludes any outgoing or incoming flip at T. Either direction would give a neighbor.",
+      "definitions": "The main question supplies the very same mesh and flip definitions. The two apices determine a segment meeting the base triangle. General position makes the intersection interior.",
+      "hypotheses": "The extra distinct mesh is the nontrivial graph convention, inferred from the surrounding connectivity discussion. It is stated explicitly in the public question.",
+      "reviewer": "site-review-PQtykwPyyn8Vvq2LiOTyx3IHJl_ev8eQqctco74AqGQ",
+      "scope": "This formulation asks specifically about isolation as an obstruction to connectivity. The text does not explicitly say more than one node. The distinct mesh records that interpretation and rules out the trivial literal answer.",
+      "source_statement": "Can a finite set of at least four points in real three dimensional space with no four coplanar have two distinct full tetrahedralizations, one of which has no neighbor under either direction of a two to three flip?"
+    },
+    "dependencies": "Mathlib affine independence and convex hull. Edelsbrunner discusses this obstruction after small cases. Khoury supplies a finite range only.",
+    "domains": "Finite geometric point sets in three dimensions with at least four points. Meshes are sets of maximal tetrahedra.",
+    "nonvacuity": "A generic triangular bipyramid supplies two different full meshes and a flip between them. This checks the side condition without assuming the obstruction.",
+    "preparer": "site-publication-b08a19a715bef399dfc2f3aeee88f6132b205d13",
+    "reviewer": "site-review-PQtykwPyyn8Vvq2LiOTyx3IHJl_ev8eQqctco74AqGQ",
+    "source_sha256": "f7838760f236e8e9c5cc390388de4ac94d138b32ac2da8ba472c4018242675d5",
+    "target_digest": "0f78e8505d564332ee33c1be84243871e8aa01c38d3ca4bc43a1890aa9423eed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Herbert Edelsbrunner"
+    ],
+    "locator": "Problem 28, Partial and Related Results, isolated node",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project asks about isolated nodes. Herbert Edelsbrunner discusses the obstruction in his book on mesh generation.",
+    "revision": "b08a19a715bef399dfc2f3aeee88f6132b205d13",
+    "sha256": "f7838760f236e8e9c5cc390388de4ac94d138b32ac2da8ba472c4018242675d5"
+  },
+  "source_digest": "f7838760f236e8e9c5cc390388de4ac94d138b32ac2da8ba472c4018242675d5",
+  "sources": {
+    "README.md": {
+      "sha256": "f7838760f236e8e9c5cc390388de4ac94d138b32ac2da8ba472c4018242675d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.Independent\nimport Mathlib.Data.Set.Card\n\nabbrev ToppPoint := Fin 3 → ℝ\n\ndef toppGeneralPosition (P : Set ToppPoint) : Prop :=\n  ∀ S : Set ToppPoint, S ⊆ P → S.ncard = 4 →\n    AffineIndependent ℝ (fun p : S => (p : ToppPoint))\n\ndef toppFullMesh (P : Set ToppPoint) (T : Set (Set ToppPoint)) : Prop :=\n  (∀ S ∈ T, S ⊆ P ∧ S.ncard = 4) ∧\n  (∀ p ∈ P, ∃ S ∈ T, p ∈ S) ∧\n  (∀ x ∈ convexHull ℝ P, ∃ S ∈ T, x ∈ convexHull ℝ S) ∧\n  (∀ S ∈ T, ∀ U ∈ T, convexHull ℝ S ∩ convexHull ℝ U = convexHull ℝ (S ∩ U))\n\ndef toppOmissions (P A : Set ToppPoint) : Set (Set ToppPoint) :=\n  {S | ∃ a ∈ A, S = P \\ {a}}\n\ndef toppTwoToThree (P : Set ToppPoint) (T U : Set (Set ToppPoint)) : Prop :=\n  ∃ A B : Set ToppPoint,\n    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A.ncard = 2 ∧ B.ncard = 3 ∧\n    (convexHull ℝ A ∩ convexHull ℝ B).Nonempty ∧\n    toppOmissions (A ∪ B) A ⊆ T ∧\n    Disjoint T (toppOmissions (A ∪ B) B) ∧\n    U = (T \\ toppOmissions (A ∪ B) A) ∪ toppOmissions (A ∪ B) B\n\ndef wishpool_target_prop : Prop :=\n  ∃ P : Set ToppPoint, P.Finite ∧ 4 ≤ P.ncard ∧ toppGeneralPosition P ∧\n    ∃ T U, toppFullMesh P T ∧ toppFullMesh P U ∧ T ≠ U ∧\n      ∀ V, toppFullMesh P V → V ≠ T →\n        ¬ (toppTwoToThree P T V ∨ toppTwoToThree P V T)\n",
+    "state": "preparing",
+    "target_digest": "0f78e8505d564332ee33c1be84243871e8aa01c38d3ca4bc43a1890aa9423eed"
+  },
+  "target_id": "proposition"
+}

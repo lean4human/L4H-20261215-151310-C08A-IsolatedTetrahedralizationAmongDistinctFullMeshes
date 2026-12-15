@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single tetrahedron is excluded because all full meshes there are identical. A generic convex triangular bipyramid has two full meshes with one flip between them.",
+      "clause": "general",
+      "conclusion": "One selected mesh has no neighbor. The existential witness includes a separately selected mesh that certifies the graph has another vertex.",
+      "definitions": "Nodes are full geometric meshes of the fixed convex hull. The two possible directions of the bipyramid replacement define adjacency.",
+      "dependencies": "The target uses convex hull and affine independence, with the same full-mesh and flip definitions as the connectivity row.",
+      "hypotheses": "The input is finite and has at least four points with no coplanar four-subset. The distinct mesh criterion ensures a nontrivial flip graph.",
+      "nonvacuity": "Perturbing a convex triangular bipyramid generically preserves the crossing of the apex segment with the base and gives a configuration with multiple meshes.",
+      "quantifiers": "The existential quantifiers select a configuration and two distinct full meshes. The isolation condition ranges over every full competitor on the same points.",
+      "scope_and_credit": "This is the nontrivial interpretation of the explicit isolated-node sentence in TOPP Problem 28. The Khoury range four through eight concerns only small instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single tetrahedron is excluded because all full meshes there are identical. A generic convex triangular bipyramid has two full meshes with one flip between them.",
+      "clause": "graph",
+      "conclusion": "One selected mesh has no neighbor. The existential witness includes a separately selected mesh that certifies the graph has another vertex.",
+      "definitions": "Nodes are full geometric meshes of the fixed convex hull. The two possible directions of the bipyramid replacement define adjacency.",
+      "dependencies": "The target uses convex hull and affine independence, with the same full-mesh and flip definitions as the connectivity row.",
+      "hypotheses": "The input is finite and has at least four points with no coplanar four-subset. The distinct mesh criterion ensures a nontrivial flip graph.",
+      "nonvacuity": "Perturbing a convex triangular bipyramid generically preserves the crossing of the apex segment with the base and gives a configuration with multiple meshes.",
+      "quantifiers": "The existential quantifiers select a configuration and two distinct full meshes. The isolation condition ranges over every full competitor on the same points.",
+      "scope_and_credit": "This is the nontrivial interpretation of the explicit isolated-node sentence in TOPP Problem 28. The Khoury range four through eight concerns only small instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single tetrahedron is excluded because all full meshes there are identical. A generic convex triangular bipyramid has two full meshes with one flip between them.",
+      "clause": "isolated",
+      "conclusion": "One selected mesh has no neighbor. The existential witness includes a separately selected mesh that certifies the graph has another vertex.",
+      "definitions": "Nodes are full geometric meshes of the fixed convex hull. The two possible directions of the bipyramid replacement define adjacency.",
+      "dependencies": "The target uses convex hull and affine independence, with the same full-mesh and flip definitions as the connectivity row.",
+      "hypotheses": "The input is finite and has at least four points with no coplanar four-subset. The distinct mesh criterion ensures a nontrivial flip graph.",
+      "nonvacuity": "Perturbing a convex triangular bipyramid generically preserves the crossing of the apex segment with the base and gives a configuration with multiple meshes.",
+      "quantifiers": "The existential quantifiers select a configuration and two distinct full meshes. The isolation condition ranges over every full competitor on the same points.",
+      "scope_and_credit": "This is the nontrivial interpretation of the explicit isolated-node sentence in TOPP Problem 28. The Khoury range four through eight concerns only small instances.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81c2faec24420282117f1975d8fecd98c8ae98d568cf1f13a4cad996e7b46796",
+  "repository": "lean4human/L4H-20261215-151310-C08A-IsolatedTetrahedralizationAmongDistinctFullMeshes",
+  "reviewer_operation": "site-review-PQtykwPyyn8Vvq2LiOTyx3IHJl_ev8eQqctco74AqGQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The separate isolated-node sentence is now represented as an existence question for a graph with multiple vertices. A second distinct full mesh rules out the trivial degree-zero singleton, and the formula excludes every possible neighbor in either direction. The cited small-case result does not decide arbitrary sizes.",
+  "source_digest": "f7838760f236e8e9c5cc390388de4ac94d138b32ac2da8ba472c4018242675d5",
+  "target_id": "proposition"
+}

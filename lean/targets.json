@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-151310-C08A-IsolatedTetrahedralizationAmongDistinctFullMeshes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0f78e8505d564332ee33c1be84243871e8aa01c38d3ca4bc43a1890aa9423eed",
+      "source": {
+        "revision": "b08a19a715bef399dfc2f3aeee88f6132b205d13",
+        "path": "README.md",
+        "sha256": "f7838760f236e8e9c5cc390388de4ac94d138b32ac2da8ba472c4018242675d5",
+        "authors": [
+          "Herbert Edelsbrunner"
+        ],
+        "locator": "Problem 28, Partial and Related Results, isolated node",
+        "prior_credit": "The Open Problems Project asks about isolated nodes. Herbert Edelsbrunner discusses the obstruction in his book on mesh generation."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can a finite set of at least four points in real three dimensional space with no four coplanar have two distinct full tetrahedralizations, one of which has no neighbor under either direction of a two to three flip?",
+          "title": "An isolated tetrahedralization among several full meshes",
+          "value": "This isolates the question of a single immobile mesh even if there are many other meshes."
+        },
+        "zh": {
+          "statement": "三维实空间中是否存在一个至少含四个点、任意四点不共面的有限点集，它有两种不同的完整四面体剖分，且其中一种不能通过一次二换三或三换二翻转到达任何其他剖分？",
+          "title": "多种四面体剖分中是否存在孤立剖分",
+          "value": "命题单独考察存在其他剖分时，某个剖分能否完全无法翻转。"
+        }
+      }
+    }
+  }
 }
